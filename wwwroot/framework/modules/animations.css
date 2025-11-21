@@ -1,0 +1,89 @@
+﻿/* ========================================================================
+   ANIMACIONES Y EFECTOS VISUALES
+   
+   Este módulo define las animaciones CSS que mejoran la experiencia
+   de usuario del sistema. Incluye:
+   - Animaciones de entrada para componentes
+   - Scrollbars personalizadas para área de tabla
+   
+   NAVEGADORES SOPORTADOS:
+   - WebKit: Chrome, Safari, Edge (usando prefijo -webkit-)
+   - Firefox: Soporta scrollbar pero con sintaxis diferente
+   
+   CARACTERÍSTICAS:
+   1. Animaciones suaves de entrada (fade-in + slide-up)
+   2. Duración: 0.5 segundos
+   3. Timing: ease (aceleración natural)
+   4. Scrollbar personalizada: gris, redondeada, hover
+   ======================================================================== */
+
+/* ========================================================================
+   KEYFRAME: ANIMACIÓN DE ENTRADA
+   
+   Define la animación que hace que los paneles entren suavemente.
+   La animación combina:
+   - Fade-in: cambio de opacidad de 0 a 1
+   - Slide-up: movimiento vertical de 10px hacia arriba
+   
+   Crea un efecto elegante de aparición suave.
+   ======================================================================== */
+@keyframes app-animacion-entrada {
+    /* Estado inicial: invisible y más abajo */
+    from {
+        opacity: 0; /* Totalmente transparente */
+        transform: translateY(10px); /* 10px más abajo que la posición final */
+    }
+
+    /* Estado final: visible y en posición */
+    to {
+        opacity: 1; /* Totalmente opaco */
+        transform: translateY(0); /* En su posición normal */
+    }
+}
+
+/* ========================================================================
+   APLICACIÓN DE ANIMACIÓN A COMPONENTES
+   
+   Los paneles principales (filtros y resultados) tienen animación
+   al cargar la página o al actualizarse.
+   ======================================================================== */
+.app-panel-filtros, .app-seccion-resultados {
+    animation: app-animacion-entrada 0.5s ease;
+}
+
+/* ========================================================================
+   SCROLLBAR PERSONALIZADA
+   
+   Personaliza la barra de desplazamiento de la tabla de resultados.
+   Solo funciona en navegadores WebKit (Chrome, Safari, Edge).
+   
+   PARTES:
+   1. ::-webkit-scrollbar: La barra completa
+   2. ::-webkit-scrollbar-track: El fondo/carril
+   3. ::-webkit-scrollbar-thumb: La parte que se arrastra
+   
+   NOTA: Firefox no soporta esta personalización con -webkit-
+   ======================================================================== */
+
+/* Barra de scroll completa */
+.app-contenedor-tabla::-webkit-scrollbar {
+    width: 8px; /* Ancho de la barra vertical */
+    height: 8px; /* Alto de la barra horizontal */
+}
+
+/* Carril/fondo por donde se desliza la barra */
+.app-contenedor-tabla::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Gris muy claro */
+    border-radius: 10px; /* Bordes redondeados */
+}
+
+/* La parte que se arrastra (thumb) de la scrollbar */
+.app-contenedor-tabla::-webkit-scrollbar-thumb {
+    background: var(--secondary-color); /* Color gris (variable CSS) */
+    border-radius: 10px; /* Bordes redondeados */
+}
+
+    /* Efecto hover: se oscurece cuando pasas el mouse */
+    .app-contenedor-tabla::-webkit-scrollbar-thumb:hover {
+        background: #5a6268; /* Gris más oscuro */
+    }

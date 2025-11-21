@@ -1,0 +1,189 @@
+﻿/* ========================================================================
+   BARRA LATERAL - Menú de Navegación Lateral
+   
+   Este módulo controla la barra lateral del sistema que contiene:
+   - El menú de navegación principal (NavMenu.razor)
+   - Iconos y enlaces a diferentes secciones del sistema
+   - Comportamiento responsive con hamburguesa en móvil
+   
+   COMPONENTES:
+   1. Botón hamburguesa (.app-toggle-barra) - Solo visible en móvil
+   2. Menú desplazable (.app-menu-desplazable) - Contiene los items del menú
+   3. Items del menú (.app-item-menu) - Enlace individual del menú
+   4. Iconos (.app-icono) - SVG incrustados en los enlaces
+   
+   RESPONSIVE:
+   - MÓVIL (< 641px): Menú oculto, botón hamburguesa visible
+   - DESKTOP (≥ 641px): Menú siempre visible, barra lateral sticky de 180px
+   
+   COLORES:
+   - Degradado azul: #10266B (arriba) a #2547BA (abajo)
+   - Texto: #d7d7d7 (desactivado), white (activo/hover)
+   ======================================================================== */
+
+/* ========================================================================
+   BOTÓN HAMBURGUESA (CHECKBOX para toggle del menú)
+   
+   En móvil, este checkbox controla la visibilidad del menú.
+   Estilo: personalizado con SVG inline del icono hamburguesa
+   ======================================================================== */
+.app-toggle-barra {
+    appearance: none; /* Elimina el checkbox por defecto */
+    cursor: pointer;
+    width: 3.5rem;
+    height: 2.5rem;
+    color: white;
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* SVG del icono hamburguesa (3 líneas horizontales) */
+    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") no-repeat center/1.75rem rgba(255, 255, 255, 0.1);
+}
+
+    /* Cuando el checkbox está marcado (menú abierto) */
+    .app-toggle-barra:checked {
+        background-color: rgba(255, 255, 255, 0.5);
+    }
+
+/* ========================================================================
+   MENÚ VERTICAL - Lista de navegación
+   
+   Contenedor del menú que se abre/cierra con el checkbox.
+   Estructura de lista sin estilos por defecto.
+   ======================================================================== */
+.app-menu-navegacion {
+    display: flex;
+    flex-direction: column;
+    list-style: none; /* Quita los puntos de lista */
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================================================================
+   ELEMENTOS DEL MENÚ - Items individuales con padding reducido
+   
+   Cada elemento del menú tiene padding muy pequeño para maximizar
+   el espacio disponible en la barra lateral.
+   ======================================================================== */
+.app-item-menu {
+    font-size: 0.82rem;
+    padding: 0.25rem 0.5rem;
+}
+
+    /* Primer item: padding uniforme */
+    .app-item-menu:first-of-type {
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+    }
+
+    /* Último item: padding inferior aumentado */
+    .app-item-menu:last-of-type {
+        padding-top: 0.25rem;
+        padding-bottom: 0.5rem;
+    }
+
+/* ========================================================================
+   ENLACE DEL MENÚ - NavLink de Blazor (Componente interactivo)
+   
+   Cada enlace del menú es un NavLink de Blazor que se marca como
+   .active cuando la ruta coincide. Tiene:
+   - Forma de cápsula redondeada
+   - Transiciones suaves en hover y active
+   - Icono + texto
+   ======================================================================== */
+    .app-item-menu .nav-link {
+        color: #d7d7d7;
+        background: none;
+        border: none;
+        border-radius: 6px; /* Forma de cápsula */
+        height: 2.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem; /* Espacio entre icono y texto */
+        width: 100%;
+        padding: 0 0.75rem;
+        text-decoration: none;
+        cursor: pointer;
+        /* Transiciones suaves para los cambios de estado */
+        transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+    }
+
+        /* HOVER: Se oscurece la cápsula y el texto se vuelve blanco */
+        .app-item-menu .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: white;
+            transform: translateX(3px); /* Se desliza un poco a la derecha */
+        }
+
+    /* ACTIVO: Cápsula con fondo más fuerte (página actual) */
+    .app-item-menu a.active {
+        background-color: rgba(255, 255, 255, 0.32);
+        color: white;
+        transform: translateX(3px);
+    }
+
+/* ========================================================================
+   ICONOS DEL MENÚ - Íconos SVG muy pequeños
+   
+   Los iconos son SVG incrustados en Data URL (no requieren archivos externos).
+   Tamaño muy reducido para mantener la compacidad.
+   ======================================================================== */
+.app-icono {
+    width: 1.1rem;
+    height: 1.1rem;
+    background-size: cover;
+    display: inline-block;
+    flex-shrink: 0; /* No se encoge si el contenedor es pequeño */
+}
+
+/* ========================================================================
+   MENÚ DESPLAZABLE - Contenedor que se muestra/oculta con el checkbox
+   
+   Fondo azul degradado (igual a la barra superior)
+   Altura calculada para llenar el viewport sin la barra superior
+   Overflow: auto para scroll si hay muchos items
+   ======================================================================== */
+.app-menu-desplazable {
+    background: linear-gradient(to bottom, #10266B, #2547BA);
+    display: none; /* Oculto por defecto en móvil */
+}
+
+/* Cuando el checkbox está marcado, mostrar el menú */
+.app-toggle-barra:checked ~ .app-menu-desplazable {
+    display: block;
+}
+
+/* ========================================================================
+   RESPONSIVE: PANTALLAS GRANDES (≥ 641px / ESCRITORIO)
+   
+   En escritorio:
+   - El botón hamburguesa desaparece
+   - La barra lateral es visible permanentemente
+   - Ancho fijo de 180px
+   - Sticky: permanece en la parte superior al hacer scroll
+   - Menú desplazable con altura calculada (100vh - altura de barra)
+   ======================================================================== */
+@media (min-width: 641px) {
+
+    /* El botón hamburguesa no se necesita en desktop */
+    .app-toggle-barra {
+        display: none;
+    }
+
+    /* Barra lateral fija en el lado izquierdo */
+    .app-barra-lateral {
+        width: 180px; /* Ancho fijo */
+        height: 100vh; /* Altura de toda la pantalla */
+        position: sticky; /* Se queda en su posición al hacer scroll */
+        top: 0; /* Pegada al top */
+        flex-shrink: 0; /* No se reduce el ancho */
+    }
+
+    /* Menú siempre visible, con scroll si es necesario */
+    .app-menu-desplazable {
+        display: block;
+        height: calc(100vh - 3.5rem); /* Altura total - altura de barra superior */
+        overflow-y: auto; /* Scroll vertical si es necesario */
+    }
+}

@@ -1,0 +1,66 @@
+﻿/* ========================================================================
+   GESTOR DE DOCUMENTOS - Módulo principal del sistema
+   
+   Este módulo define los estilos para el gestor de documentos/planos.
+   Es el módulo más importante de la aplicación y contiene:
+   - Panel de filtros (arriba)
+   - Sección de resultados/tabla (abajo)
+   
+   PÁGINAS QUE LO UTILIZAN:
+   - Home.razor: Página de inicio y principal del sistema
+   
+   ESTRUCTURA:
+   .app-gestor-documentos
+   ├── .app-panel-filtros (módulo/filters.css)
+   │   ├── .app-encabezado-panel (h5: "Filtros de Búsqueda")
+   │   └── .app-cuerpo-panel (formulario con campos)
+   ├── .app-seccion-resultados
+   │   ├── .app-encabezado-resultados (h5: "Resultados")
+   │   └── .app-contenedor-tabla (tabla con Bootstrap)
+   
+   CARACTERÍSTICAS:
+   - Padding y márgenes optimizados para compactación
+   - Sombras sutiles para separación visual
+   - Responsive: se adapta a diferentes tamaños de pantalla
+   ======================================================================== */
+
+/* Contenedor principal del gestor de documentos */
+.app-gestor-documentos {
+    padding-top: 0 !important; /* Quita el padding superior */
+    margin-top: 0 !important; /* Quita el margen superior */
+}
+
+/* ========================================================================
+   SECCIÓN DE RESULTADOS
+   
+   Contenedor que agrupa:
+   - Encabezado de resultados (h5)
+   - Tabla con los resultados de búsqueda
+   
+   Características:
+   - Bordes redondeados
+   - Sombra sutil (variable CSS --shadow-sm)
+   ======================================================================== */
+.app-seccion-resultados {
+    border-radius: 6px;
+    box-shadow: var(--shadow-sm); /* Sombra ligera para separación visual */
+}
+
+/* ========================================================================
+   ENCABEZADO DE RESULTADOS
+   
+   Área que contiene el título "Resultados" y posible información
+   sobre la cantidad de resultados o filtros aplicados.
+   
+   Características:
+   - Padding reducido para mantener compactación
+   - Fuente pequeña (0.9rem)
+   ======================================================================== */
+.app-encabezado-resultados {
+    padding: 8px 14px; /* Padding interno */
+}
+
+    /* Título "Resultados" dentro del encabezado */
+    .app-encabezado-resultados h5 {
+        font-size: 0.9rem; /* Fuente pequeña para compactación */
+    }

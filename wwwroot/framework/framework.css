@@ -1,0 +1,51 @@
+﻿/* ========================================================================
+   FRAMEWORK CSS - ARCHIVO PRINCIPAL DEL SISTEMA DE DISEÑO
+   
+   Este archivo es el punto de entrada central del framework de estilos del 
+   Sistema de Gestión de ID. Importa y organiza todos los módulos CSS del proyecto.
+   
+   ESTRUCTURA DEL FRAMEWORK:
+   ├── BASE: Estilos fundamentales, variables CSS y accesibilidad
+   ├── LAYOUT: Estructura de página (layout principal, barra lateral)
+   ├── COMPONENTS: Componentes reutilizables de UI (barra superior, menú, etc.)
+   ├── UTILITIES: Clases de utilidad para sombras, colores, tamaños, display
+   └── MODULES: Módulos específicos del proyecto (gestor de documentos, filtros, etc.)
+   
+   CÓMO USAR:
+   1. Este archivo se importa una sola vez en App.razor
+   2. Todos los demás archivos se importan aquí con @import
+   3. Los estilos se aplican a través de clases CSS en los componentes Razor
+   
+   ESTRUCTURA DE CLASES:
+   - Todas las clases comienzan con .app- para evitar conflictos con Bootstrap
+   - El framework complementa Bootstrap, no lo reemplaza
+   - Se utilizan variables CSS (CSS Custom Properties) para colores y sombras
+   
+   RESPONSIVE:
+   - Breakpoints: 640px (mobile/tablet), 1100px (tablet/desktop)
+   - Mobile-first approach: diseño móvil como base, ajustes en desktop
+   ======================================================================== */
+
+/* BASE - Estilos fundamentales y accesibilidad */
+@import url('./base/accessibility.css');
+
+/* LAYOUT - Estructura principal de la página */
+@import url('./layout/app-layout.css');
+@import url('./layout/sidebar.css');
+
+/* COMPONENTS - Componentes reutilizables de interfaz de usuario */
+@import url('./components/navbar.css');
+@import url('./components/topbar.css');
+@import url('./components/error-panel.css');
+
+/* UTILITIES - Clases de utilidad para valores comunes */
+@import url('./utilities/colors.css');
+@import url('./utilities/shadows.css');
+@import url('./utilities/display.css');
+@import url('./utilities/sizes.css');
+
+/* MODULES - Módulos específicos del sistema de gestión */
+@import url('./modules/document-manager.css');
+@import url('./modules/filters.css');
+@import url('./modules/results.css');
+@import url('./modules/animations.css');

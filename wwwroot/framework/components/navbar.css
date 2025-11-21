@@ -1,0 +1,89 @@
+﻿/* ========================================================================
+   BARRA DE NAVEGACIÓN SUPERIOR (NAVBAR)
+   
+   Este módulo define la barra de navegación superior del sistema
+   que aparece por encima de todo. Características:
+   - Barra azul con degradado (forma parte de la navegación principal)
+   - Contiene el logo del sistema
+   - Altura fija: 3.5rem
+   
+   NOTA: Este componente es independiente de la barra superior (.app-barra-superior)
+   Generalmente utilizado solo si hay una barra de navegación adicional.
+   
+   COLORES:
+   - Degradado: #2547BA (arriba) a #002B5C (abajo)
+   - Texto: blanco
+   ======================================================================== */
+
+/* Contenedor exterior de la barra de navegación */
+.app-barra-navegacion {
+    height: 3.5rem;
+    background: linear-gradient(to bottom, #2547BA, #002B5C); /* Degradado azul */
+    padding-left: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+/* ========================================================================
+   CONTENEDOR INTERNO DE LA BARRA
+   
+   Contenedor que ocupa el espacio disponible y alinea el contenido
+   (típicamente logo + elementos de navegación)
+   ======================================================================== */
+.app-contenedor-barra {
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Logo del sistema en la barra de navegación */
+.app-logo {
+    height: 2.2rem;
+    filter: brightness(0) invert(1); /* Invierte colores para que sea blanco */
+}
+
+/* ========================================================================
+   ICONOS PERSONALIZADOS DEL MENÚ
+   
+   Iconos SVG incrustados como Data URLs (no requieren archivos externos).
+   Cada icono representa una sección diferente del sistema.
+   Tamaño: 1.25rem x 1.25rem
+   
+   Los SVG están convertidos a Data URL para mejor rendimiento:
+   - No requieren peticiones HTTP adicionales
+   - Se cargan inline en el CSS
+   - Soportan todo tipo de navegadores modernos
+   ======================================================================== */
+
+/* Clase base para todos los iconos del menú */
+.app-icono {
+    display: inline-block;
+    position: relative;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.75rem; /* Espacio entre icono y texto */
+    top: -1px; /* Ajuste vertical fino para alineación */
+    background-size: cover;
+}
+
+/* ========================================================================
+   ICONOS ESPECÍFICOS DEL SISTEMA
+   ======================================================================== */
+
+/* Icono de "Inicio" - Casa/Home */
+.app-icono-inicio {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-house-door-fill' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5Z'/%3E%3C/svg%3E");
+}
+
+/* Icono de "Admin Users" - Cuadro con signo más */
+.app-icono-usuarios {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-plus-square-fill' viewBox='0 0 16 16'%3E%3Cpath d='M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm6.5 4.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3a.5.5 0 0 1 1 0z'/%3E%3C/svg%3E");
+}
+
+/* Icono de "Permisos" - Lista anidada */
+.app-icono-permisos {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-list-nested' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4.5 11.5A.5.5 0 0 1 5 11h10a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zm-2-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm-2-4A.5.5 0 0 1 1 3h10a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5z'/%3E%3C/svg%3E");
+}
+
+

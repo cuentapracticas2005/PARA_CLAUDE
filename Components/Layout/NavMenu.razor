@@ -1,0 +1,60 @@
+﻿<!-- 
+    COMPONENTE DE NAVEGACIÓN
+    Archivo: Components/Layout/NavMenu.razor
+    
+    Clases CSS utilizadas:
+    - .app-barra-navegacion (components/navbar.css)
+    - .app-contenedor-barra (components/navbar.css)
+    - .app-logo (components/navbar.css)
+    - .app-toggle-barra (layout/sidebar.css)
+    - .app-menu-desplazable (layout/sidebar.css)
+    - .app-menu-navegacion (layout/sidebar.css)
+    - .app-item-menu (layout/sidebar.css)
+    - .nav-link (layout/sidebar.css)
+    - .app-icono (components/navbar.css)
+    - .app-icono-inicio (components/navbar.css)
+    - .app-icono-usuarios (components/navbar.css)
+    - .app-icono-permisos (components/navbar.css)
+-->
+
+<!-- Barra superior azul con logo -->
+<div class="app-barra-navegacion">
+    <div class="app-contenedor-barra">
+        <a href="">
+            <img src="./HIDROSTAL3.png" alt="Sistema Gestion" class="app-logo"/>
+        </a>
+    </div>
+</div>
+
+<!-- Botón hamburguesa (solo visible en móvil) -->
+<input type="checkbox" title="Navigation menu" class="app-toggle-barra" />
+
+<!-- Menú lateral con opciones de navegación -->
+<div class="app-menu-desplazable" onclick="document.querySelector('.app-toggle-barra').click()">
+    <nav class="app-menu-navegacion">
+        <!-- Opción: Inicio -->
+        <div class="app-item-menu">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <span class="app-icono app-icono-inicio" aria-hidden="true"></span>
+                Inicio
+            </NavLink>
+        </div>
+
+        <!-- Opción: Admin Usuarios -->
+        <div class="app-item-menu">
+            <NavLink class="nav-link" href="counter">
+                <span class="app-icono app-icono-usuarios" aria-hidden="true"></span>
+                Admin Usuarios
+            </NavLink>
+        </div>
+
+        <!-- Opción: Permisos -->
+        <div class="app-item-menu">
+            <NavLink class="nav-link" href="weather">
+                <span class="app-icono app-icono-permisos" aria-hidden="true"></span>
+                Permisos
+            </NavLink>
+        </div>
+    </nav>
+</div>
+

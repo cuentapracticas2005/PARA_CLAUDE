@@ -1,0 +1,89 @@
+﻿/* ========================================================================
+   LAYOUT PRINCIPAL - Estructura de página (Mobile-First)
+   
+   Este módulo define la disposición general de la página del sistema.
+   Establece cómo se organizan:
+   - Barra lateral (NavMenu.razor)
+   - Área principal con barra superior (TopRow.razor) y contenido
+   
+   ESTRUCTURA:
+   .app-pagina
+   ├── .app-barra-lateral
+   │   └── NavMenu.razor
+   └── .app-principal
+       ├── .app-barra-superior (TopRow.razor)
+       └── .app-contenido (ArticleTag con @Body)
+   
+   RESPONSIVE DESIGN:
+   - MÓVIL (< 641px): Estructura vertical (barra lateral oculta)
+   - DESKTOP (≥ 641px): Estructura horizontal (barra lateral a la izquierda)
+   
+   USO:
+   Se aplica automáticamente a MainLayout.razor, no requiere clases adicionales.
+   ======================================================================== */
+
+/* Contenedor raíz de la página */
+.app-pagina {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Área principal que contiene la barra superior y el contenido */
+.app-principal {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========================================================================
+   ÁREA DE CONTENIDO PRINCIPAL
+   ======================================================================== */
+
+/* Contenedor del contenido principal (dentro de un <article>) */
+.app-contenido {
+    flex: 1;
+    padding: 1.1rem 1.5rem;
+    overflow-y: auto;
+}
+
+/* ========================================================================
+   RESPONSIVE: PANTALLAS PEQUEÑAS (MÓVIL)
+   Máximo ancho: 640.98px
+   
+   En móvil:
+   - Estructura vertical (barra lateral arriba, contenido abajo)
+   - Padding reducido en contenido
+   - Menú puede ser colapsable
+   ======================================================================== */
+@media (max-width: 640.98px) {
+    .app-contenido {
+        padding: 1.1rem 1rem;
+    }
+}
+
+/* ========================================================================
+   RESPONSIVE: PANTALLAS GRANDES (ESCRITORIO)
+   Mínimo ancho: 641px
+   
+   En escritorio:
+   - Estructura horizontal (barra lateral a la izquierda, contenido a la derecha)
+   - Barra lateral fija con altura de viewport (100vh)
+   - Padding aumentado en contenido
+   - Menú siempre visible
+   ======================================================================== */
+@media (min-width: 641px) {
+    /* En desktop, la página cambia a disposición horizontal */
+    .app-pagina {
+        flex-direction: row;
+    }
+
+    .app-principal {
+        flex: 1;
+    }
+
+    /* Mayor espaciado en desktop para mejor legibilidad */
+    .app-contenido {
+        padding: 1.1rem 2rem 1.1rem 1.5rem;
+    }
+}

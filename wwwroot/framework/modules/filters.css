@@ -1,0 +1,174 @@
+﻿/* ========================================================================
+   MÓDULO DE FILTROS - Panel de búsqueda y filtrado
+   
+   Este módulo define los estilos para el panel de filtros que permite
+   a los usuarios buscar y filtrar documentos/planos en el sistema.
+   
+   COMPONENTE: Home.razor (parte superior de la página)
+   
+   ESTRUCTURA:
+   .app-panel-filtros (contenedor)
+   ├── .app-encabezado-panel (h5: "Filtros de Búsqueda")
+   └── .app-cuerpo-panel (formulario)
+       └── .row (Flexbox, sin wrap en desktop)
+           ├── .col-lg-3, .col-md-6 (campo 1)
+           ├── .col-lg-3, .col-md-6 (campo 2)
+           ├── .col-lg-3, .col-md-6 (campo 3)
+           └── .col-lg-3, .col-md-6 (botón buscar)
+   
+   CARACTERÍSTICAS PRINCIPALES:
+   1. Diseño compacto (padding y márgenes reducidos)
+   2. Horizontal en desktop, vertical en móvil
+   3. Integración con Bootstrap (form-label, form-control, form-select, btn)
+   4. Campos de búsqueda muy pequeños
+   5. Animación de entrada
+   
+   RESPONSIVIDAD:
+   - ≥ 1100px: Todos los campos en una fila (nowrap)
+   - 600px - 1100px: 2 columnas (flex)
+   - < 600px: 1 columna por línea (100%)
+   ======================================================================== */
+
+/* ========================================================================
+   CONTENEDOR DEL PANEL DE FILTROS
+   
+   Alberga todo el formulario de filtros con márgenes y padding compactos.
+   ======================================================================== */
+.app-panel-filtros {
+    margin-top: 5px !important; /* Margen superior muy pequeño */
+}
+
+/* ========================================================================
+   ENCABEZADO DEL PANEL
+   
+   Contiene el título "Filtros de Búsqueda"
+   Padding muy reducido para compactación.
+   ======================================================================== */
+.app-encabezado-panel {
+    padding: 0.1rem; /* Padding mínimo */
+}
+
+    /* Título del panel */
+    .app-encabezado-panel h5 {
+        font-size: 0.9rem; /* Fuente pequeña */
+    }
+
+/* ========================================================================
+   CUERPO DEL PANEL
+   
+   Contiene el formulario con los campos de filtro.
+   Usa Flexbox para distribución horizontal de campos.
+   ======================================================================== */
+.app-cuerpo-panel {
+    padding: 14px; /* Padding compacto */
+}
+
+    /* ====================================================================
+       FILA CON CAMPOS DE FILTRO
+       
+       En desktop: Todos los campos en una fila (no wrap)
+       En tablet/móvil: Se adapta con media queries
+    ==================================================================== */
+    .app-cuerpo-panel .row {
+        display: flex !important;
+        flex-wrap: nowrap !important; /* Todo en una fila en desktop */
+        gap: 12px; /* Espacio entre campos */
+        align-items: end; /* Alinea botones con inputs */
+    }
+
+    /* ====================================================================
+       COLUMNAS - Campos individuales
+       
+       En desktop se distribuyen automáticamente en el espacio disponible.
+       Cada campo tiene un ancho mínimo para evitar que se vea muy aplastado.
+    ==================================================================== */
+    .app-cuerpo-panel .col-lg-3,
+    .app-cuerpo-panel .col-md-6 {
+        width: auto;
+        flex: 1 1 auto; /* Se expande para llenar el espacio */
+        min-width: 180px; /* Ancho mínimo para legibilidad */
+    }
+
+/* ========================================================================
+   ETIQUETAS DE FORMULARIO
+   
+   Labels para los campos de filtro.
+   Fuente muy pequeña para mantener compactación.
+   ======================================================================== */
+.form-label {
+    font-size: 0.80rem; /* Muy pequeño */
+    margin-bottom: 4px; /* Margen mínimo */
+}
+
+/* ========================================================================
+   CAMPOS DE ENTRADA Y SELECCIÓN
+   
+   Inputs (text, date, etc.) y selects del formulario.
+   Altamente compactados con padding y fuente pequeños.
+   ======================================================================== */
+.form-control, .form-select {
+    padding: 6px 10px; /* Padding muy reducido */
+    font-size: 0.80rem; /* Fuente muy pequeña */
+    border-radius: 4px;
+    border-width: 1px;
+}
+
+/* ========================================================================
+   BOTÓN BUSCAR
+   
+   Botón para ejecutar la búsqueda con los filtros especificados.
+   Tamaño compacto para mantener proporción con los campos.
+   ======================================================================== */
+.app-boton-buscar {
+    padding: 6px 12px; /* Padding compacto */
+    font-size: 0.85rem; /* Fuente pequeña */
+}
+
+    /* Efecto hover suave */
+    .app-boton-buscar:hover {
+        transform: translateY(-1px); /* Se sube muy poco */
+    }
+
+/* ========================================================================
+   RESPONSIVE DESIGN
+   
+   Ajusta la disposición de los filtros según el tamaño de la pantalla.
+   ======================================================================== */
+
+/* ========================================================================
+   BREAKPOINT: TABLET Y MÓVIL (máximo 1100px)
+   
+   Los filtros dejan de estar en una sola fila y se distribuyen
+   en 2 columnas en tabletas.
+   ======================================================================== */
+@media (max-width: 1100px) {
+
+    /* Vuelve a permitir que los elementos se envuelvan */
+    .app-cuerpo-panel .row {
+        flex-wrap: wrap !important;
+        display: flex !important;
+        gap: 12px;
+    }
+
+    /* Dos columnas en tabletas */
+    .app-cuerpo-panel .col-lg-3,
+    .app-cuerpo-panel .col-md-6 {
+        flex: 0 0 48%; /* 2 columnas por fila */
+        max-width: 48%;
+    }
+}
+
+/* ========================================================================
+   BREAKPOINT: MÓVIL (máximo 600px)
+   
+   En móviles, cada campo de filtro ocupa una línea completa.
+   ======================================================================== */
+@media (max-width: 600px) {
+
+    /* Una columna por línea */
+    .app-cuerpo-panel .col-lg-3,
+    .app-cuerpo-panel .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}

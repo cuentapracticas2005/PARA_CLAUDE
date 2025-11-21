@@ -1,0 +1,31 @@
+﻿/* ========================================================================
+   ACCESIBILIDAD Y ESTADOS
+   
+   Este módulo define estilos para mejorar la accesibilidad del sistema,
+   permitiendo que usuarios que navegan con teclado puedan identificar
+   claramente qué elemento está enfocado.
+   
+   CARACTERÍSTICAS PRINCIPALES:
+   1. Focus visible para navegación por teclado
+   2. Outline claro y distinto
+   3. Compatible con lectores de pantalla
+   
+   NAVEGACIÓN POR TECLADO:
+   - Tab: Navega entre elementos focusables
+   - Enter: Activa links y botones
+   - Escape: Puede cerrar modales o dropdowns
+   
+   NOTAS DE ACCESIBILIDAD:
+   - Nunca quites el outline sin proporcionar alternativa visual
+   - El outline-offset proporciona espacio visual
+   - Los colores deben tener suficiente contraste
+   ======================================================================== */
+
+/* Focus para accesibilidad - Navegación por teclado (Tab) */
+.app-enlace-cerrar-sesion:focus {
+    outline: 2px solid #006bb7; /* Borde azul sólido y visible */
+    outline-offset: 2px; /* Espacio entre el outline y el elemento */
+    border-radius: 4px; /* Bordes redondeados para consistencia */
+}
+
+

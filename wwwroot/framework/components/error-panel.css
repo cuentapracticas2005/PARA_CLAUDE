@@ -1,0 +1,61 @@
+﻿/* ========================================================================
+   PANEL DE ERROR DE BLAZOR - Notificación de errores no manejados
+   
+   Este módulo define los estilos para el panel de error que se muestra
+   cuando ocurre un error no manejado en la aplicación Blazor.
+   
+   CARACTERÍSTICAS:
+   - Barra fija en la parte inferior de la pantalla
+   - Fondo amarillo claro para llamar la atención
+   - Contiene opciones para recargar o descartar
+   - Se muestra/oculta automáticamente por JavaScript de Blazor
+   
+   UBICACIÓN EN HTML: Components/App.razor
+   ID: #app-error-blazor
+   
+   ELEMENTOS:
+   1. #app-error-blazor: Contenedor principal
+   2. a.app-recarga: Enlace para recargar la página
+   3. .app-descartar: Botón X para cerrar el panel
+   ======================================================================== */
+
+/* Contenedor principal del panel de error */
+#app-error-blazor {
+    background: lightyellow; /* Fondo amarillo claro para advertencia */
+    bottom: 0; /* Pegado en la parte inferior */
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2); /* Sombra sutil apuntando hacia arriba */
+    display: none; /* Oculto por defecto (mostrado solo cuando hay error) */
+    left: 0; /* Pegado al lado izquierdo */
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed; /* No se mueve con el scroll */
+    width: 100%; /* Ocupa todo el ancho de la ventana */
+    z-index: 1000; /* Va encima de todo el contenido */
+}
+
+/* ========================================================================
+   ENLACE DE RECARGA
+   
+   Enlace para recargar la página cuando hay un error.
+   Ubicado en la derecha del texto de error.
+   ======================================================================== */
+    #app-error-blazor a.app-recarga {
+        color: #000080; /* Azul marino (color de enlaces tradicionales) */
+        text-decoration: underline; /* Subrayado para indicar que es un enlace */
+        cursor: pointer; /* Cursor de clickeable */
+        margin-left: 1rem; /* Espacio desde el texto anterior */
+    }
+
+/* ========================================================================
+   BOTÓN DESCARTAR (CERRAR PANEL)
+   
+   Botón X para cerrar/descartar el panel de error sin recargar.
+   Posicionado en la esquina superior derecha del panel.
+   ======================================================================== */
+    #app-error-blazor .app-descartar {
+        cursor: pointer;
+        position: absolute; /* Se posiciona dentro del contenedor padre (#app-error-blazor) */
+        right: 0.75rem; /* Distancia desde el borde derecho */
+        top: 0.5rem; /* Distancia desde el borde superior */
+        font-size: 1.5rem; /* Tamaño del símbolo X (🗙) */
+        user-select: none; /* No se selecciona el texto al hacer doble clic */
+    }

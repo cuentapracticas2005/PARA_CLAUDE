@@ -1,0 +1,95 @@
+﻿/* ========================================================================
+   MÓDULO DE RESULTADOS - Tabla de resultados de búsqueda
+   
+   Este módulo define los estilos para la tabla de resultados que muestra
+   los documentos/planos encontrados según los filtros aplicados.
+   
+   UBICACIÓN: Home.razor (parte inferior, dentro de .app-seccion-resultados)
+   COMPONENTES BOOTSTRAP USADOS:
+   - .table, .table-hover, .table-bordered
+   - .badge, .bg-secondary
+   - .btn-sm, .btn-outline-primary
+   
+   CARACTERÍSTICAS PRINCIPALES:
+   1. Tabla compacta (padding y fuente pequeños)
+   2. Hover effect sutil (sin zoom)
+   3. Badges para estados
+   4. Botones pequeños para acciones (editar, descargar, etc.)
+   5. Responsive (scroll horizontal en móviles si es necesario)
+   
+   ESTRUCTURA:
+   .app-contenedor-tabla
+   └── table.table.table-hover.table-bordered
+       ├── thead (encabezados)
+       │   └── tr > th (fecha, descripción, acciones, etc.)
+       └── tbody (datos)
+           └── tr > td (celdas con datos)
+   
+   NOTAS:
+   - Los tamaños y paddings se reducen para máxima compactación
+   - Se usa 0.80rem como base de fuente (muy pequeño)
+   - Scroll personalizado en .app-contenedor-tabla
+   ======================================================================== */
+
+/* ========================================================================
+   TABLA - Estilos base
+   
+   Aplica estilos a toda la tabla de resultados.
+   Fuente muy reducida para ver más datos en pantalla.
+   ======================================================================== */
+.table {
+    font-size: 0.80rem; /* Fuente muy pequeña */
+}
+
+    /* ENCABEZADOS DE LA TABLA */
+    .table thead th {
+        padding: 6px 6px; /* Padding muy reducido */
+        font-size: 0.78rem; /* Fuente aún más pequeña que el body */
+    }
+
+    /* ====================================================================
+       FILAS Y CELDAS DE DATOS
+    ==================================================================== */
+    .table tbody td {
+        padding: 6px 6px; /* Padding muy reducido */
+    }
+
+    /* ====================================================================
+       EFECTO HOVER EN FILAS
+       
+       Cuando pasas el mouse sobre una fila:
+       - Fondo ligeramente azulado (Bootstrap primary color)
+       - SIN zoom/transform (más corporativo)
+    ==================================================================== */
+    .table tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.03); /* Azul muy tenue */
+        transform: none; /* Sin efectos de zoom */
+    }
+
+/* ========================================================================
+   BADGES - Etiquetas de estado
+   
+   Se usan para mostrar estados (Pendiente, Aprobado, Rechazado, etc.)
+   Muy compactos: padding reducido y fuente pequeña.
+   ======================================================================== */
+.badge {
+    padding: 3px 6px; /* Padding mínimo */
+    font-size: 0.70rem; /* Fuente muy pequeña */
+}
+
+/* ========================================================================
+   BOTONES PEQUEÑOS - Acciones en la tabla
+   
+   Botones para acciones como:
+   - Descargar (download)
+   - Ver (view)
+   - Editar (edit)
+   - Eliminar (delete)
+   
+   Altamente compactados para no ocupar mucho espacio en las celdas.
+   ======================================================================== */
+.btn-sm {
+    padding: 3px 6px; /* Padding muy pequeño */
+    font-size: 0.75rem; /* Fuente muy pequeña */
+    border-radius: 4px;
+}

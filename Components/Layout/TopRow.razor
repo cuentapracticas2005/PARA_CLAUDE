@@ -1,0 +1,44 @@
+<div class="app-barra-superior">
+
+    <!-- INPUT OCULTO PARA ARCHIVOS -->
+    <input type="file"
+           id="fileUploader"
+           style="display:none"
+           accept=".pdf,image/*"
+           @onchange="OnFileSelected" />
+
+    <!-- BOTÓN AGREGAR -->
+    <button class="app-btn-agregar" @onclick="AbrirSelectorArchivos">
+        + Agregar plano
+    </button>
+
+    <!-- USUARIO -->
+    <div class="app-usuario-box">
+        Usuario
+    </div>
+
+    <!-- CERRAR SESIÓN -->
+    <a class="app-btn-salir" href="">
+        Cerrar sesión
+    </a>
+
+</div>
+
+@code {
+    [Inject] IJSRuntime JS { get; set; }
+
+    private async Task AbrirSelectorArchivos()
+    {
+        // Click al input oculto
+        await JS.InvokeVoidAsync("document.getElementById('fileUploader').click");
+    }
+
+    private async Task OnFileSelected(ChangeEventArgs e)
+    {
+        if (e.Value is not null)
+        {
+            var archivo = e.Value as IBrowserFile;
+            Console.WriteLine($"Archivo seleccionado: {archivo?.Name}");
+        }
+    }
+}

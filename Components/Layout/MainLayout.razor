@@ -1,0 +1,42 @@
+﻿@inherits LayoutComponentBase
+
+<!-- 
+    LAYOUT PRINCIPAL
+    Archivo: Components/Layout/MainLayout.razor
+    
+    Clases CSS del Framework (wwwroot/framework/):
+    - .app-pagina (layout/app-layout.css)
+    - .app-barra-lateral (layout/sidebar.css)
+    - .app-principal (layout/app-layout.css)
+    - .app-contenido (layout/app-layout.css)
+    - #app-error-blazor (components/error-panel.css)
+    - .app-recarga (components/error-panel.css)
+    - .app-descartar (components/error-panel.css)
+    
+    Componentes usados: NavMenu.razor, TopRow.razor
+-->
+
+<div class="app-pagina">
+    <!-- Barra lateral con menú (NavMenu.razor) -->
+    <div class="app-barra-lateral">
+        <NavMenu />
+    </div>
+
+    <!-- Área principal de contenido -->
+    <main class="app-principal">
+        <!-- Barra superior con logout (TopRow.razor) -->
+        <TopRow />
+
+        <!-- Contenido principal de la página -->
+        <article class="app-contenido">
+            @Body
+        </article>
+    </main>
+</div>
+
+<!-- Panel de error de Blazor (mostrado automáticamente por JavaScript) -->
+<div id="app-error-blazor">
+    An unhandled error has occurred.
+    <a href="" class="app-recarga">Reload</a>
+    <a class="app-descartar">🗙</a>
+</div>

@@ -1,0 +1,32 @@
+﻿@page "/counter"
+@rendermode InteractiveServer
+
+<PageTitle>Counter</PageTitle>
+
+<!-- 
+    PÁGINA COUNTER
+    Archivo: Components/Pages/Counter.razor
+    
+    Clases CSS de Bootstrap:
+    - .btn (Button - Bootstrap component)
+    - .btn-primary (Primary Button variant)
+    
+    Descripción:
+    Página simple de contador que utiliza solo clases de Bootstrap.
+    No utiliza clases del framework personalizado (app-*).
+-->
+
+<h1>Counter</h1>
+
+<p role="status">Current count: @currentCount</p>
+
+<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+
+@code {
+    private int currentCount = 0;
+
+    private void IncrementCount()
+    {
+        currentCount++;
+    }
+}
